@@ -25,3 +25,7 @@ class TestStringCalculator(unittest.TestCase):
         self.assertEqual(add("1,2,3,4"), 10)
         self.assertEqual(add("5\n5\n5\n5"), 20)
         self.assertEqual(add("1\n2,3\n4,5"), 15)
+
+    def test_custom_delimiter(self):
+        self.assertEqual(add("//;\n1;2"), 3)
+        self.assertEqual(add("//|\n4|5|6"), 15)
