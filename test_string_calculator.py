@@ -34,3 +34,6 @@ class TestStringCalculator(unittest.TestCase):
         with self.assertRaises(ValueError) as context:
             add("1,-2,3,-4")
         self.assertEqual(str(context.exception), "Negatives not allowed: -2,-4")
+
+    def test_multichar_custom_delimiter(self):
+        self.assertEqual(add("//[***]\n1***2***3"), 6)

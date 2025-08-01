@@ -2,14 +2,14 @@ def add(numbers):
     if not numbers:
         return 0
 
-    # Custom delimiter handling
+    # custom delimiter handling
     if numbers.startswith("//"):
         parts = numbers.split("\n", 1)
         delimiter = parts[0][2:]
         numbers = parts[1]
         numbers = numbers.replace(delimiter, ",")
     else:
-        # Default delimiters
+        # default delimiters
         delimiters = [",", "\n"]
         for d in delimiters:
             numbers = numbers.replace(d, ",")
