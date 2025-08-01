@@ -43,3 +43,6 @@ class TestStringCalculator(unittest.TestCase):
 
     def test_multiple_multi_char_custom_delimiters(self):
         self.assertEqual(add("//[***][%%]\n1***2%%3"), 6)
+
+    def test_ignore_numbers_greater_than_1000(self):
+        self.assertEqual(add("2,1001"), 2)
