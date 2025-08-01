@@ -37,3 +37,6 @@ class TestStringCalculator(unittest.TestCase):
 
     def test_multichar_custom_delimiter(self):
         self.assertEqual(add("//[***]\n1***2***3"), 6)
+
+    def test_multiple_custom_delimiters(self):
+        self.assertEqual(add("//[*][%]\n1*2%3"), 6)
