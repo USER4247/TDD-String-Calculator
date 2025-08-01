@@ -8,3 +8,7 @@ class TestStringCalculator(unittest.TestCase):
     def test_single_number_returns_itself(self):
         self.assertEqual(add("5"), 5)
         self.assertEqual(add("42"), 42)
+    
+    def test_two_comma_separated_numbers(self):
+        self.assertEqual(add("1,2"), 3)
+        self.assertEqual(add("10,5"), 15)
