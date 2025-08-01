@@ -20,3 +20,8 @@ class TestStringCalculator(unittest.TestCase):
     def test_newline_and_comma_delimiters(self):
         self.assertEqual(add("1\n2,3"), 6)
         self.assertEqual(add("4\n5\n6,7"), 22)
+    
+    def test_multiple_numbers_with_comma_and_newline(self):
+        self.assertEqual(add("1,2,3,4"), 10)
+        self.assertEqual(add("5\n5\n5\n5"), 20)
+        self.assertEqual(add("1\n2,3\n4,5"), 20)
