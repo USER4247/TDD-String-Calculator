@@ -1,17 +1,26 @@
+import re
+
 def add(numbers):
     if not numbers:
         return 0
 
-    # custom delimiter handling
+    # Custom delimiter logic
     if numbers.startswith("//"):
-        parts = numbers.split("\n", 1)
-        delimiter = parts[0][2:]
-        numbers = parts[1]
-        numbers = numbers.replace(delimiter, ",")
+        header, numbers = numbers.split("\n", 1)
+
+        # Multi-char delimiter(s) in square brackets
+        delimiters = re.findall(r"\[(.*?)\]", header)
+        if not delimiters:
+            # Single-char delimiter like //;\n
+            delimiters = [header[2:]]
+
+        # Replace all delimiters with commas
+        for delim in delimiters:
+            numbers = numbers.replace(delim, ",")
+
     else:
-        # default delimiters
-        delimiters = [",", "\n"]
-        for d in delimiters:
+        # Default delimiters
+        for d in [",", "\n"]:
             numbers = numbers.replace(d, ",")
 
     nums = list(map(int, numbers.split(",")))
