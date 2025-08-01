@@ -2,15 +2,22 @@ def add(numbers):
     if not numbers:
         return 0
 
-    delimiter = [',', '\n']
-
+    # Custom delimiter handling
     if numbers.startswith("//"):
         parts = numbers.split("\n", 1)
-        custom_delim = parts[0][2:]
-        delimiter.append(custom_delim)
+        delimiter = parts[0][2:]
         numbers = parts[1]
+        numbers = numbers.replace(delimiter, ",")
+    else:
+        # Default delimiters
+        delimiters = [",", "\n"]
+        for d in delimiters:
+            numbers = numbers.replace(d, ",")
 
-    import re
-    pattern = '|'.join(map(re.escape, delimiter))
-    nums = re.split(pattern, numbers)
-    return sum(int(num) for num in nums if num)
+    nums = list(map(int, numbers.split(",")))
+
+    negatives = [n for n in nums if n < 0]
+    if negatives:
+        raise ValueError(f"Negatives not allowed: {','.join(map(str, negatives))}")
+
+    return sum(nums)
