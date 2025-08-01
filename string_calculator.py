@@ -24,6 +24,7 @@ def add(numbers):
             numbers = numbers.replace(d, ",")
 
     nums = list(map(int, numbers.split(",")))
+    nums = [n for n in nums if n <= 1000]
 
     negatives = [n for n in nums if n < 0]
     if negatives:
